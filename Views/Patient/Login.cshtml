@@ -1,0 +1,85 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Login</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: rgb(244,244,244);
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login {
+            background-color: #ffffff;
+            
+            padding: 30px;
+            border-radius: 20px;
+            
+            width: 300px;
+            text-align: center;
+        }
+
+            .login h2 {
+                margin-bottom: 20px;
+                color: #333;
+            }
+
+        input{
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid rgb(244,244,244);
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: rgb(31, 128, 219);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor:pointer;
+            
+           
+        }
+
+        img {
+            width: 300px;
+        }
+
+          
+    </style>
+</head>
+<body>
+
+    <div class="login">
+        <img src="~/images/Logo.png" alt="photo">
+        <h2>Login</h2>
+
+        <form asp-action="Login" asp-controller="Patient" method="post">
+            <input type="text" name="name" placeholder="Patient Name" />
+            <input type="password" name="password" placeholder="Password" />
+            <button type="submit">login</button>
+        </form>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <span style="color:red;">@ViewBag.Error</span>
+    }
+
+
+</body>
+</html>

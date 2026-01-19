@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: rgb(244,244,244);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: rgb(244,244,244);
+        }
+
+        .logo img {
+            width: 300px;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            margin-left: 20px;
+            background-color: rgb(31, 128, 219);
+            padding: 10px 20px;
+            border-radius: 8px;
+            
+        }
+
+            
+
+        h1 {
+            text-align: center;
+            margin-top: 50px;
+            color: rgb(31, 128, 219);
+        }
+
+        .photos {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            
+            margin-top: 30px;
+            padding-bottom: 50px;
+        }
+
+            .photos img {
+                width: 500px;
+                border-radius: 10px;
+                
+                
+            }
+
+               
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">
+            <img src="~/images/Logo.png" alt="Clinic Logo" >
+        </div>
+        <div class="links">
+            <a asp-controller="Patient" asp-action="Login">Login</a>
+            <a asp-controller="Patient" asp-action="Signup">Sign Up</a>
+        </div>
+    </div>
+
+    <h1>Welcome to Our Clinic!</h1>
+    <br />
+   <br />
+   <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+  
+
+    <div class="photos">
+        <img src="~/images/ph1.png" alt="photo1" >
+        <img src="~/images/ph2.png" alt="photo2">
+        <img src="~/images/ph3.png" alt="photo3" >
+    </div>
+
+</body>
+</html>

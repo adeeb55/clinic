@@ -1,0 +1,136 @@
+﻿@model List<Clinic.Models.Appointment>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Appointments</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background-color: rgb(244, 244, 244);
+            padding: 50px;
+        }
+
+        h2 {
+            text-align: center;
+            color: rgb(31, 128, 219);
+            margin-bottom: 30px;
+        }
+
+        .search-form {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+            .search-form input[type="text"] {
+                width: 60%;
+                padding: 15px;
+                font-size: 18px;
+                border: 1px solid #ccc;
+                border-radius: 10px 0 0 10px;
+                outline: none;
+            }
+
+            .search-form button {
+                background-color: rgb(31, 128, 219);
+                color: white;
+                padding: 15px 30px;
+                font-size: 18px;
+                border: none;
+                border-radius: 0 10px 10px 0;
+                
+            }
+
+               
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+           
+            border: 1px solid rgb(31, 128, 219);
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid rgb(31, 128, 219);
+            text-align: center;
+        }
+
+        th {
+            background-color: rgb(31, 128, 219);
+            color: white;
+        }
+
+        tr:hover {
+            background-color: rgb(244, 244, 244s);
+            
+        }
+
+        .btn-book {
+            padding: 10px 20px;
+            background-color: rgb(31, 128, 219);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+            .btn-book:hover {
+                background-color: rgb(31, 128, 219);
+            }
+
+        .check {
+            color: rgb(31, 128, 219);
+            font-size: 20px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Appointments</h2>
+
+    <form class="search-form" method="get" asp-action="Appointments">
+        <input type="text" name="searchKey" placeholder="Search by title..." />
+        <button type="submit">Search</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Book</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.Title</td>
+                    <td>@a.Description</td>
+                    <td>@a.Date.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        <form asp-action="BookAppointment" method="post" style="display:inline;">
+                            <input type="hidden" name="appointmentId" value="@a.AppointmentId" />
+                            <button type="submit" class="btn-book">Book</button>
+                            @if (ViewBag.SuccessId != null && (int)ViewBag.SuccessId == a.AppointmentId)
+                            {
+                                <span class="check">Selected</span>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</body>
+</html>

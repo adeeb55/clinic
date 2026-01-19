@@ -1,0 +1,11 @@
+.vs/
+bin/
+obj/
+Backup/
+*.user
+*.suo
+*.vsidx
+appsettings.json
+appsettings.Development.json
+*.mdf
+*.ldf

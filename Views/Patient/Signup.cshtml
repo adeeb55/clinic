@@ -1,0 +1,81 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Sign Up</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .signup {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            
+            width: 300px;
+            text-align: center;
+        }
+
+            .signup h2 {
+                margin-bottom: 20px;
+                color: #333;
+            }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: rgb(31, 128, 219);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            
+        }
+
+        img {
+            width: 300px;
+        }
+
+           
+    </style>
+</head>
+<body>
+
+    <div class="signup">
+        <img src="~/images/Logo.png" alt="photo">
+        <h2>Sign Up</h2>
+
+        <form asp-action="Signup" asp-controller="Patient" method="post">
+            <input type="text" name="Name" placeholder="Full Name"  />
+            <input type="text" name="Email" placeholder="Email"  />
+            <input type="text" name="Phone" placeholder="Phone"  />
+            <input type="password" name="Password" placeholder="Password"  />
+            <button type="submit">Register</button>
+        </form>
+
+    </div>
+
+</body>
+</html>

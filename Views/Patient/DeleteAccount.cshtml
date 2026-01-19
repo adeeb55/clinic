@@ -1,0 +1,106 @@
+@model Clinic.Models.Patient
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>��� ������</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: rgb(244,244,244);
+            font-family: Tahoma, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .change-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            width: 380px;
+            text-align: center;
+        }
+
+        h2 {
+            color: red;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .info {
+            background-color: rgb(244,244,244);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        button {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        a {
+            display: block;
+            text-decoration: none;
+            background-color: gray;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        img {
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="change-container">
+        <img src="~/images/Logo.png" alt="logo" />
+
+        <h2>حذف الحساب</h2>
+
+        <p style="color:red;">
+            هل أنت متأكد أنك تريد حذف حسابك نهائيًا؟
+        </p>
+
+        <div class="info">
+            <strong>Name:</strong> @Model.Name <br />
+            <strong>Email:</strong> @Model.Email
+        </div>
+
+        <form asp-action="DeleteAccountConfirmed" method="post">
+            <button type="submit">
+                نعم، احذف الحساب
+            </button>
+        </form>
+
+        <a asp-action="Welcome">
+            إلغاء
+        </a>
+    </div>
+
+</body>
+</html>
